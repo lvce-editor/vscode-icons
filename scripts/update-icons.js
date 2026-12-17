@@ -56,12 +56,7 @@ const extractExtension = async () => {
 }
 
 const adjustJson = (json) => {
-  const iconDefinitions = Object.fromEntries(
-    Object.entries(json.iconDefinitions).map(([key, value]) => [
-      key,
-      value.iconPath.slice(5),
-    ]),
-  )
+  const iconDefinitions = Object.fromEntries(Object.entries(json.iconDefinitions).map(([key, value]) => [key, value.iconPath.slice(5)]))
   const fileNames = json.fileNames
   const folderNames = json.folderNames
   const folderNamesExpanded = json.folderNamesExpanded
@@ -84,26 +79,11 @@ const adjustJson = (json) => {
 }
 
 const generateIconJson = async () => {
-  const originalJson = await jsonfile.readFile(
-    resolve(
-      __dirname,
-      '..',
-      '.tmp',
-      'extension',
-      'extension',
-      'dist',
-      'src',
-      'vsicons-icon-theme.json',
-    ),
-  )
+  const originalJson = await jsonfile.readFile(resolve(__dirname, '..', '.tmp', 'extension', 'extension', 'dist', 'src', 'vsicons-icon-theme.json'))
   const adjustedJson = adjustJson(originalJson)
-  await jsonfile.writeFile(
-    resolve(__dirname, '..', 'icon-theme.json'),
-    adjustedJson,
-    {
-      spaces: 2,
-    },
-  )
+  await jsonfile.writeFile(resolve(__dirname, '..', 'icon-theme.json'), adjustedJson, {
+    spaces: 2,
+  })
 }
 
 const copy = async (source, destination) => {
@@ -115,18 +95,11 @@ const copy = async (source, destination) => {
 }
 
 const copyIcons = async () => {
-  await copy(
-    resolve(__dirname, '..', '.tmp', 'extension', 'extension', 'icons'),
-    resolve(__dirname, '..', 'icons'),
-  )
+  await copy(resolve(__dirname, '..', '.tmp', 'extension', 'extension', 'icons'), resolve(__dirname, '..', 'icons'))
 }
 
 const printError = (error) => {
-  if (
-    error &&
-    error instanceof Error &&
-    error.message.includes('Response code 429')
-  ) {
+  if (error && error instanceof Error && error.message.includes('Response code 429')) {
     console.error(error.message)
   } else {
     console.error(error)

@@ -8,13 +8,7 @@ const root = path.join(__dirname, '..')
 
 await copyFiles({
   root,
-  files: [
-    'README.md',
-    'extension.json',
-    'icon-theme.json',
-    'icons',
-    'icon.png',
-  ],
+  files: ['README.md', 'extension.json', 'icon-theme.json', 'icons', 'icon.png'],
   outDir: join(root, 'dist'),
 })
 
