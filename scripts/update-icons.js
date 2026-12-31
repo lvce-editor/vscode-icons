@@ -9,6 +9,7 @@ import { mkdir, rm } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 import { pipeline } from 'node:stream/promises'
 import { fileURLToPath } from 'node:url'
+import { adjustIconColors } from './adjust-icon-colors.js'
 
 const VERSION = '12.19.0'
 
@@ -127,6 +128,10 @@ const main = async () => {
     console.time('copyIcons')
     await copyIcons()
     console.timeEnd('copyIcons')
+
+    console.time('adjustIconColors')
+    await adjustIconColors(resolve(__dirname, '..', 'icons'))
+    console.timeEnd('adjustIconColors')
 
     console.time('optimizeIcons')
     await optimizeIcons()
